@@ -1,0 +1,14 @@
+# Example config for reconloop
+# Copy this file, edit targets, run: reconloop --config targets.yaml
+
+targets:
+  dutchdataapi.nl: 178.105.196.242
+  eu-regelgeving.nl: null        # auto-resolve at runtime
+  drechtstedentweewielers.nl: null
+  hdltracker.nl: null
+
+settings:
+  max_iterations: 10
+  timeout_seconds: 600
+  required_passes: 2
+  output_dir: ~/recon-loops

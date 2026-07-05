@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+.eggs/
+*.so
+.env
+state.json
+state.json.prev
+STATE.md
