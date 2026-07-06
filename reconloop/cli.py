@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
 """CLI entry point for reconloop."""
 
-import argparse, sys, os, json, shutil
+import argparse
+import sys
+import os
+import shutil
 from pathlib import Path
-from datetime import datetime
 
 from .config import load_config, parse_target_arg
 from .core import (
     run_target_loop, run_single_pass, write_global_state,
-    diff_target, resolve_ip, PHASES
+    diff_target, resolve_ip
 )
 
 GO_BIN = os.path.expanduser("~/go/bin")
@@ -100,13 +102,13 @@ def main():
 
     # Normal run (iterative or single-pass)
     mode = "single-pass" if args.single_pass else "iterative"
-    print(f"╔══ Multi-Target Passive Recon Loop ══╗")
+    print("╔══ Multi-Target Passive Recon Loop ══╗")
     print(f"║  Mode: {mode}")
     print(f"║  Targets: {len(targets)}")
     if not args.single_pass:
         print(f"║  Max iter: {max_iter}  Timeout: {timeout_s}s  Passes: {required_passes}")
     print(f"║  Output: {output_base}")
-    print(f"╚══════════════════════════════════════╝")
+    print("╚══════════════════════════════════════╝")
 
     all_states = {}
     for target, ip_hint in targets.items():

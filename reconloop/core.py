@@ -4,7 +4,11 @@ Extracted from the verified working script at ~/recon-loops/multi-target-recon-l
 The loop logic is unchanged — just reorganized into importable functions.
 """
 
-import subprocess, json, hashlib, time, os, sys, socket
+import subprocess
+import json
+import hashlib
+import time
+import socket
 from datetime import datetime
 from pathlib import Path
 
@@ -34,7 +38,7 @@ def phase_dns_records(target, ip, state):
     for rtype in ["A", "MX", "TXT", "NS", "AAAA", "CNAME"]:
         r = run_tool(f"dig +short {rtype} {target} 2>/dev/null", timeout=15)
         if "output" in r and r["output"]:
-            findings["dns_records"][rtype] = [l.strip() for l in r["output"].split("\n") if l.strip()]
+            findings["dns_records"][rtype] = [line.strip() for line in r["output"].split("\n") if line.strip()]
     return findings
 
 def phase_subdomains(target, ip, state):
@@ -243,7 +247,7 @@ def phase_directory_enum(target, ip, state):
     if any(p["path"] == "robots.txt" and p["status"] == "200" for p in found_paths):
         r = run_tool(f"curl -s --max-time 5 -k https://{target}/robots.txt 2>/dev/null", timeout=10)
         if "output" in r and r["output"]:
-            robots_entries = [l.strip() for l in r["output"].split("\n") if l.strip() and not l.startswith("#")]
+            robots_entries = [line.strip() for line in r["output"].split("\n") if line.strip() and not line.startswith("#")]
             return {"directories": found_paths, "robots_txt": robots_entries}
 
     return {"directories": found_paths}
@@ -408,7 +412,7 @@ def run_target_loop(target, ip_hint, output_base, max_iter, timeout_s, required_
                     print(f"    [MAKER] {phase} ❌ {e}")
                 write_state(output_base, target, state)
 
-        print(f"    [CHECKER] Validating...")
+        print("    [CHECKER] Validating...")
         passed, issues = check_findings(state)
         if passed:
             state["consecutive_passes"] += 1

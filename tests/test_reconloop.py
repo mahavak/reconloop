@@ -1,12 +1,11 @@
 """Tests for reconloop — config parsing, target parsing, checker, diff logic."""
 
 import json
-import os
 import tempfile
 from pathlib import Path
 import pytest
 
-from reconloop.config import load_config, parse_target_arg, DEFAULT_CONFIG
+from reconloop.config import load_config, parse_target_arg
 from reconloop.core import check_findings, diff_target, progress_hash
 
 
